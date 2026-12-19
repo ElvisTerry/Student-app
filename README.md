@@ -1,8 +1,8 @@
-SmartStudent Analytics
+# SmartStudent Analytics
 
 Application Streamlit multi-pages d'analyse et de prédiction des performances académiques des étudiants, combinant tableaux de bord, visualisation de données et modèles de Machine Learning (Random Forest, K-Means).
 
-Vue d'ensemble
+# Vue d'ensemble
 
 SmartStudent Analytics permet de :
 
@@ -18,7 +18,7 @@ Toutes les pages partagent la même charte graphique : thème sombre, typographi
 
 ---
 
-Structure de l'application
+# Structure de l'application
 
 | Fichier | Page | Rôle |
 |---|---|---|
@@ -36,7 +36,7 @@ Structure de l'application
 
 ---
 
-Données
+# Données
 
 Toutes les pages lisent/écrivent le même fichier : `data_students.csv`, créé automatiquement à la première soumission du formulaire.
 
@@ -63,7 +63,7 @@ Colonnes utilisées :
 
 ---
 
-Modèles utilisés
+# Modèles utilisés
 
 - Random Forest Regressor (`page_Prediction_Moyenne.py`) - un modèle est entraîné par filière (minimum 5 étudiants requis) pour prédire la moyenne à partir des habitudes d'étude, du bien-être et du sexe. La précision est mesurée par la MAE (erreur absolue moyenne).
 - K-Means (`page_Clustering.py`) - segmentation en 3 groupes (Performants / Moyens / À risque) à partir de la moyenne, du stress, des heures d'étude, du sommeil, de la motivation et de la concentration, après normalisation (`StandardScaler`).
@@ -71,13 +71,13 @@ Modèles utilisés
 
 ---
 
-Installation
+# Installation
 
 ```bash
 pip install streamlit pandas numpy plotly scikit-learn reportlab seaborn matplotlib
 ```
 
- Lancement
+# Lancement
 
 ```bash
 streamlit run app.py
@@ -104,7 +104,7 @@ mon_projet/
 
 ---
 
-Charte graphique
+# Charte graphique
 
 Toutes les pages partagent les mêmes constantes de design (déclarées en tête de chaque fichier) :
 
@@ -113,8 +113,13 @@ Toutes les pages partagent les mêmes constantes de design (déclarées en tête
 - Composants réutilisés : `render_html()` (évite le bug d'indentation Markdown de Streamlit), `section_title()`, `style_chart()` / `style_heatmap()` pour les graphiques Plotly, `kpi_row()` pour les cartes d'indicateurs.
 
 ---
+# Deploiement
 
- Limites
+ Lien du site : https://student-appdnet.streamlit.app 
+
+ ---
+
+ # Limites
 
 - Les données sont stockées dans un simple fichier CSV local (`data_students.csv`) : pas de base de données, pas de gestion multi-utilisateurs concurrente.
 - Les modèles (Random Forest, K-Means) sont ré-entraînés à chaque session via le cache Streamlit (`@st.cache_resource` / `@st.cache_data`) et nécessitent un minimum de données par filière pour être fiables (5 étudiants minimum).
